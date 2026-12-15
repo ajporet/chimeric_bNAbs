@@ -1,0 +1,13 @@
+.DS_Store
+*.tsv
+
+# Large Tite-Seq inputs and intermediates
+process_sequencing_fit_Kds/replicate_correlation_graphs/chimera_annotated_data.tsv
+process_sequencing_fit_Kds/filter_variant_data/H9_cleaned_data_oct_25.tsv
+process_sequencing_fit_Kds/filter_variant_data/H1_cleaned_data_oct_25.tsv
+process_sequencing_fit_Kds/filter_variant_data/H3_cleaned_data_oct_25.tsv
+figure_4/evosim_results_20_0.5.pkl
+figure_4/evosim_results_1000_1.pkl
+figure_4/evosim_results_100000_100000.pkl
+plotting_scripts/chimera_annotated_data.tsv
+

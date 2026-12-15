@@ -1,0 +1,147 @@
+reinitialize;
+cd /Users/Alexandra/MIT Dropbox/Alexandra Poret/Desai_lab/CLAM/CHIMERA_analysis/structural_code;
+run pymol_scripts/flatten_obj.py;
+load /Users/Alexandra/MIT Dropbox/Alexandra Poret/Desai_lab/CLAM/CHIMERA_analysis/structural_code/pymol_scripts/4FQI_no_alternative_aa.pdb;
+flatten_obj ref, 4FQI_no_alternative_aa
+color pink, ref
+load /Users/Alexandra/MIT Dropbox/Alexandra Poret/Desai_lab/CLAM/CHIMERA_analysis/structural_code/pymol_scripts/4FQY_no_alternative_aa.pdb, 4FQY_no_alternative_aa_tmp;
+flatten_obj 4FQY_no_alternative_aa, 4FQY_no_alternative_aa_tmp
+color green, 4FQY_no_alternative_aa
+delete 4FQY_no_alternative_aa_tmp
+align (4FQY_no_alternative_aa and resi 2-120 and chain H and name ca), (ref and resi 2-120 and chain H and name ca);
+select heavy_4FQY, 4FQY_no_alternative_aa and resi 0-120 and chain H 
+create ha_mol_4FQY, ((chain A or chain B) and 4FQY_no_alternative_aa)
+create heavy_4FQY, ((chain H) and 4FQY_no_alternative_aa)
+create light_4FQY, ((chain L) and 4FQY_no_alternative_aa)
+load /Users/Alexandra/MIT Dropbox/Alexandra Poret/Desai_lab/CLAM/CHIMERA_analysis/structural_code/pymol_scripts/8DIU_no_alternative_aa.pdb, 8DIU_no_alternative_aa_tmp;
+flatten_obj 8DIU_no_alternative_aa, 8DIU_no_alternative_aa_tmp
+color yellow, 8DIU_no_alternative_aa
+delete 8DIU_no_alternative_aa_tmp
+align (8DIU_no_alternative_aa and resi 2-120 and chain G and name ca), (ref and resi 2-120 and chain H and name ca);
+select heavy_8DIU, 8DIU_no_alternative_aa and resi 0-120 and chain G 
+create ha_mol_8DIU, ((chain D or chain A or chain B) and 8DIU_no_alternative_aa)
+create heavy_8DIU, ((chain G or chain E or chain H or chain C or chain F or chain I) and 8DIU_no_alternative_aa)
+create light_8DIU, ((chain G or chain E or chain H or chain C or chain F or chain I) and 8DIU_no_alternative_aa)
+load /Users/Alexandra/MIT Dropbox/Alexandra Poret/Desai_lab/CLAM/CHIMERA_analysis/structural_code/pymol_scripts/8DIM_no_alternative_aa.pdb, 8DIM_no_alternative_aa_tmp;
+flatten_obj 8DIM_no_alternative_aa, 8DIM_no_alternative_aa_tmp
+color yellow, 8DIM_no_alternative_aa
+delete 8DIM_no_alternative_aa_tmp
+align (8DIM_no_alternative_aa and resi 2-120 and chain B and name ca), (ref and resi 2-120 and chain H and name ca);
+select heavy_8DIM, 8DIM_no_alternative_aa and resi 0-120 and chain B 
+create ha_mol_8DIM, ((chain A or chain D or chain G) and 8DIM_no_alternative_aa)
+create heavy_8DIM, ((chain B or chain E or chain H or chain C or chain F or chain I) and 8DIM_no_alternative_aa)
+create light_8DIM, ((chain B or chain E or chain H or chain C or chain F or chain I) and 8DIM_no_alternative_aa)
+load /Users/Alexandra/MIT Dropbox/Alexandra Poret/Desai_lab/CLAM/CHIMERA_analysis/structural_code/pymol_scripts/6UYN_no_alternative_aa.pdb, 6UYN_no_alternative_aa_tmp;
+flatten_obj 6UYN_no_alternative_aa, 6UYN_no_alternative_aa_tmp
+color yellow, 6UYN_no_alternative_aa
+delete 6UYN_no_alternative_aa_tmp
+align (6UYN_no_alternative_aa and resi 2-120 and chain H and name ca), (ref and resi 2-120 and chain H and name ca);
+select heavy_6UYN, 6UYN_no_alternative_aa and resi 0-120 and chain H 
+create ha_mol_6UYN, ((chain A or chain B) and 6UYN_no_alternative_aa)
+create heavy_6UYN, ((chain H or chain L) and 6UYN_no_alternative_aa)
+create light_6UYN, ((chain H or chain L) and 6UYN_no_alternative_aa)
+load /Users/Alexandra/MIT Dropbox/Alexandra Poret/Desai_lab/CLAM/CHIMERA_analysis/structural_code/pymol_scripts/9DWE_no_alternative_aa.pdb, 9DWE_no_alternative_aa_tmp;
+flatten_obj 9DWE_no_alternative_aa, 9DWE_no_alternative_aa_tmp
+color pink, 9DWE_no_alternative_aa
+delete 9DWE_no_alternative_aa_tmp
+align (9DWE_no_alternative_aa and resi 2-120 and chain J and name ca), (ref and resi 2-120 and chain H and name ca);
+select heavy_9DWE, 9DWE_no_alternative_aa and resi 0-120 and chain J 
+create ha_mol_9DWE, ((chain A or chain B or chain C) and 9DWE_no_alternative_aa)
+create heavy_9DWE, ((chain L or chain M or chain N or chain H or chain I or chain J) and 9DWE_no_alternative_aa)
+create light_9DWE, ((chain L or chain M or chain N or chain H or chain I or chain J) and 9DWE_no_alternative_aa)
+load /Users/Alexandra/MIT Dropbox/Alexandra Poret/Desai_lab/CLAM/CHIMERA_analysis/structural_code/pymol_scripts/8DIS_no_alternative_aa.pdb, 8DIS_no_alternative_aa_tmp;
+flatten_obj 8DIS_no_alternative_aa, 8DIS_no_alternative_aa_tmp
+color yellow, 8DIS_no_alternative_aa
+delete 8DIS_no_alternative_aa_tmp
+align (8DIS_no_alternative_aa and resi 2-120 and chain H and name ca), (ref and resi 2-120 and chain H and name ca);
+select heavy_8DIS, 8DIS_no_alternative_aa and resi 0-120 and chain H 
+create ha_mol_8DIS, ((chain D or chain E or chain F or chain d or chain e or chain f) and 8DIS_no_alternative_aa)
+create heavy_8DIS, ((chain H or chain A or chain B or chain C or chain G or chain L) and 8DIS_no_alternative_aa)
+create light_8DIS, ((chain H or chain A or chain B or chain C or chain G or chain L) and 8DIS_no_alternative_aa)
+load /Users/Alexandra/MIT Dropbox/Alexandra Poret/Desai_lab/CLAM/CHIMERA_analysis/structural_code/pymol_scripts/3GBN_no_alternative_aa.pdb, 3GBN_no_alternative_aa_tmp;
+flatten_obj 3GBN_no_alternative_aa, 3GBN_no_alternative_aa_tmp
+color yellow, 3GBN_no_alternative_aa
+delete 3GBN_no_alternative_aa_tmp
+align (3GBN_no_alternative_aa and resi 2-120 and chain H and name ca), (ref and resi 2-120 and chain H and name ca);
+select heavy_3GBN, 3GBN_no_alternative_aa and resi 0-120 and chain H 
+create ha_mol_3GBN, ((chain A or chain B) and 3GBN_no_alternative_aa)
+create heavy_3GBN, ((chain H or chain L) and 3GBN_no_alternative_aa)
+create light_3GBN, ((chain H or chain L) and 3GBN_no_alternative_aa)
+#####################
+create ha_mol_ref, ((chain A or chain B) and 4FQI_no_alternative_aa)
+create heavy_ref, ((chain H) and 4FQI_no_alternative_aa)
+create light_ref, ((chain L) and 4FQI_no_alternative_aa)
+load /Users/Alexandra/MIT Dropbox/Alexandra Poret/Desai_lab/CLAM/CHIMERA_analysis/structural_code/pymol_scripts/4FQV_no_alternative_aa.pdb, 4FQV_no_alternative_aa_tmp;
+flatten_obj 4FQV_no_alternative_aa, 4FQV_no_alternative_aa_tmp
+color purpleblue, 4FQV_no_alternative_aa
+delete 4FQV_no_alternative_aa_tmp
+align (4FQV_no_alternative_aa and resi 2-120 and chain J and name ca), (ref and resi 2-120 and chain H and name ca);
+select heavy_4FQV, 4FQV_no_alternative_aa and resi 0-120 and chain J 
+create ha_mol_4FQV, ((chain A or chain C or chain E or chain B or chain D or chain F) and 4FQV_no_alternative_aa)
+create heavy_4FQV, ((chain H or chain I or chain J) and 4FQV_no_alternative_aa)
+create light_4FQV, ((chain L or chain M or chain N) and 4FQV_no_alternative_aa)
+load /Users/Alexandra/MIT Dropbox/Alexandra Poret/Desai_lab/CLAM/CHIMERA_analysis/structural_code/pymol_scripts/6CNV_no_alternative_aa.pdb, 6CNV_no_alternative_aa_tmp;
+flatten_obj 6CNV_no_alternative_aa, 6CNV_no_alternative_aa_tmp
+color blue, 6CNV_no_alternative_aa
+delete 6CNV_no_alternative_aa_tmp
+align (6CNV_no_alternative_aa and resi 2-120 and chain H and name ca), (ref and resi 2-120 and chain H and name ca);
+select heavy_6CNV, 6CNV_no_alternative_aa and resi 0-120 and chain H 
+create ha_mol_6CNV, ((chain A or chain B) and 6CNV_no_alternative_aa)
+create heavy_6CNV, ((chain H) and 6CNV_no_alternative_aa)
+create light_6CNV, ((chain L or chain H) and 6CNV_no_alternative_aa)
+load /Users/Alexandra/MIT Dropbox/Alexandra Poret/Desai_lab/CLAM/CHIMERA_analysis/structural_code/pymol_scripts/3GBM_no_alternative_aa.pdb, 3GBM_no_alternative_aa_tmp;
+flatten_obj 3GBM_no_alternative_aa, 3GBM_no_alternative_aa_tmp
+color pink, 3GBM_no_alternative_aa
+delete 3GBM_no_alternative_aa_tmp
+align (3GBM_no_alternative_aa and resi 2-120 and chain H and name ca), (ref and resi 2-120 and chain H and name ca);
+select heavy_3GBM, 3GBM_no_alternative_aa and resi 0-120 and chain H 
+create ha_mol_3GBM, ((chain A or chain C or chain B or chain D) and 3GBM_no_alternative_aa)
+create heavy_3GBM, ((chain H or chain I or chain L or chain M) and 3GBM_no_alternative_aa)
+create light_3GBM, ((chain H or chain I or chain L or chain M) and 3GBM_no_alternative_aa)
+load /Users/Alexandra/MIT Dropbox/Alexandra Poret/Desai_lab/CLAM/CHIMERA_analysis/structural_code/pymol_scripts/5CJQ_no_alternative_aa.pdb, 5CJQ_no_alternative_aa_tmp;
+flatten_obj 5CJQ_no_alternative_aa, 5CJQ_no_alternative_aa_tmp
+color yellow, 5CJQ_no_alternative_aa
+delete 5CJQ_no_alternative_aa_tmp
+align (5CJQ_no_alternative_aa and resi 2-120 and chain H and name ca), (ref and resi 2-120 and chain H and name ca);
+select heavy_5CJQ, 5CJQ_no_alternative_aa and resi 0-120 and chain H 
+create ha_mol_5CJQ, ((chain A or chain B) and 5CJQ_no_alternative_aa)
+create heavy_5CJQ, ((chain H) and 5CJQ_no_alternative_aa)
+create light_5CJQ, ((chain L) and 5CJQ_no_alternative_aa)
+load /Users/Alexandra/MIT Dropbox/Alexandra Poret/Desai_lab/CLAM/CHIMERA_analysis/structural_code/pymol_scripts/5CJS_no_alternative_aa.pdb, 5CJS_no_alternative_aa_tmp;
+flatten_obj 5CJS_no_alternative_aa, 5CJS_no_alternative_aa_tmp
+color yellow, 5CJS_no_alternative_aa
+delete 5CJS_no_alternative_aa_tmp
+align (5CJS_no_alternative_aa and resi 2-120 and chain H and name ca), (ref and resi 2-120 and chain H and name ca);
+select heavy_5CJS, 5CJS_no_alternative_aa and resi 0-120 and chain H 
+create ha_mol_5CJS, ((chain C or chain J or chain D or chain K) and 5CJS_no_alternative_aa)
+create heavy_5CJS, ((chain H or chain F) and 5CJS_no_alternative_aa)
+create light_5CJS, ((chain L or chain E) and 5CJS_no_alternative_aa)
+select reference_ab, (ref and resi 2-120 and chain H and name ca)
+select close_ab, byres (all within 2 of reference_ab) 
+hide everything, all
+show sticks, close_ab 
+select ha_all_surf, (all within 10 of reference_ab) and (ha_mol_ref or ha_mol_4FQY or ha_mol_8DIU or ha_mol_8DIM or ha_mol_6UYN or ha_mol_9DWE or ha_mol_8DIS or ha_mol_3GBN or ha_mol_4FQV or ha_mol_6CNV or ha_mol_3GBM or ha_mol_5CJQ or ha_mol_5CJS)
+select ab_all_bind, (all within 10 of reference_ab) and (all within 20 of ha_all_surf) and (heavy_ref or heavy_4FQY or heavy_8DIU or heavy_8DIM or heavy_6UYN or heavy_9DWE or heavy_8DIS or heavy_3GBN or heavy_4FQV or heavy_6CNV or heavy_3GBM or heavy_5CJQ or heavy_5CJS)
+select ha_ref_surf, (all within 10 of reference_ab) and ha_mol_ref;
+show surface, ha_ref_surf;
+color white, ha_ref_surf;
+reset;
+
+set_view (\
+     0.092835791,   -0.349161297,   -0.932452202,\
+    -0.734685659,   -0.656101882,    0.172534108,\
+    -0.672025681,    0.669042051,   -0.317433715,\
+    -0.000045151,    0.000008624, -149.117462158,\
+   -26.465890884,   57.343032837,  -30.372667313,\
+    31.284959793,  266.951599121,  -20.000000000 )
+	
+	
+run pymol_scripts/listselection_all_atoms.py;
+listselection_all_atoms ha_all_surf, output=P, HOH=N,file_name = all_ha_atom_coordinates_2026.txt;
+
+run pymol_scripts/listselection_all_atoms.py;
+listselection_all_atoms ha_all_surf, output=P, HOH=N,file_name = all_ha_atom_coordinates_2026.txt;
+
+listselection_all_atoms ab_all_bind, output=P, HOH=N,file_name = all_epitope_atom_coordinates_2026.txt;
+
+listselection_all_atoms close_ab, output=P, HOH=N,file_name = all_ab_atom_coordinates_2026.txt;

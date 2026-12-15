@@ -1,0 +1,130 @@
+reinitialize;
+cd /Users/Alexandra/Desktop/Github/chimeric_bNAbs/analyze_cocrystal_structure;
+run pymol_scripts/flatten_obj.py;
+run pymol_scripts/color_by_closeness_greys.py;
+set cartoon_side_chain_helper, 1;
+
+# Load in reference object so I can do alignments later 
+load /Users/Alexandra/MIT Dropbox/Alexandra Poret/Desai_lab/CLAM/CHIMERA_analysis/structural_code/pymol_scripts/4FQI_no_alternative_aa.pdb;
+flatten_obj ref, 4FQI_no_alternative_aa
+color white, ref
+create ha_mol_ref, ((chain A or chain B) and 4FQI_no_alternative_aa)
+create heavy_ref1, ((chain H) and ref)
+create heavy_ref2, ((chain N) and ref)
+create heavy_ref3, ((chain G) and ref)
+
+# Load in H5 CR6261 binder for overlay purposes 
+load /Users/Alexandra/MIT Dropbox/Alexandra Poret/Desai_lab/CLAM/CHIMERA_analysis/structural_code/pymol_scripts/3GBM_no_alternative_aa.pdb, 3GBM_no_alternative_aa_tmp;
+flatten_obj 3GBM_no_alternative_aa, 3GBM_no_alternative_aa_tmp
+color white, 3GBM_no_alternative_aa
+delete 3GBM_no_alternative_aa_tmp
+align (3GBM_no_alternative_aa and resi 2-120 and chain H and name ca), (ref and resi 2-120 and chain H and name ca);
+
+select heavy_3GBM, 3GBM_no_alternative_aa and resi 0-120 and chain H 
+create ha_mol_3GBM, ((chain A or chain C or chain B or chain D) and 3GBM_no_alternative_aa)
+create heavy_3GBM1, ((chain H) and 3GBM_no_alternative_aa)
+create heavy_3GBM2, ((chain N) and 3GBM_no_alternative_aa)
+create heavy_3GBM3, ((chain G) and 3GBM_no_alternative_aa)
+
+# Align antibodies 
+align (heavy_3GBM1 and resi 2-120 and name ca), (heavy_ref1 and resi 2-120 and name ca);
+align (heavy_3GBM2 and resi 2-120 and name ca), (heavy_ref2 and resi 2-120 and name ca);
+align (heavy_3GBM3 and resi 2-120 and name ca), (heavy_ref3 and resi 2-120 and name ca);
+
+# Show HA surface representation
+hide everything;
+color white, ref;
+create big_HA, ref and not (chain O or chain N or chain L or chain H or chain I or chain G);
+show surface, big_HA; 
+
+# Get anitbody cartoon overlays 
+show cartoon, ((heavy_ref3 and resi 28-32) or (heavy_ref3 and resi 52-59) or (heavy_ref3 and resi 73-79) or (heavy_ref3 and resi 100-105)) 
+show cartoon, ((heavy_3GBM3 and resi 28-32) or (heavy_3GBM3 and resi 52-59) or (heavy_3GBM3 and resi 73-79) or (heavy_3GBM3 and resi 100-105)) 
+show sticks, ((heavy_ref3 and resi 28-32) or (heavy_ref3 and resi 52-59) or (heavy_ref3 and resi 73-79) or (heavy_ref3 and resi 100-105)) 
+show sticks, ((heavy_3GBM3 and resi 28-32) or (heavy_3GBM3 and resi 52-59) or (heavy_3GBM3 and resi 73-79) or (heavy_3GBM3 and resi 100-105)) 
+
+# Show the loop alignment amino acids
+show sticks, heavy_ref3 and chain G and resi 29+30+31+52+57+59+74+77+75+58
+show sticks, heavy_3GBM3 and chain G and resi 28+30+59+74+77+79+75+58 
+show sticks, heavy_ref3 and chain G and resi 100-105
+show sticks, heavy_3GBM3 and chain G and resi 100-105
+#set cartoon_side_chain_helper, on, heavy_ref3
+#set cartoon_side_chain_helper, on, heavy_3GBM3
+
+
+# Make beta sheets slightly transparent and make sticks look nice 
+select beta_sheets, ss s
+set cartoon_transparency, 0.2, beta_sheets
+set cartoon_side_chain_helper, on, heavy_ref3
+set cartoon_loop_radius, 0.3
+set cartoon_rect_length, 0.5
+set stick_radius, 0.25
+
+
+# Final figure making touches 
+bg_color white
+set ray_opaque_background, off 
+set depth_cue, 0
+set ray_trace_mode, 1
+set spec_direct, 0.25
+set orthoscopic, 1
+set ambient, 0.1
+
+
+
+set_view (\
+-0.382843137, -0.087482221,0.919658601,\
+-0.923766017,0.026837120, -0.381998628,\
+ 0.008737059, -0.995795190, -0.091090351,\
+ 0.001025531, -0.000619013,-93.248779297,\
+ 8.786924362, 88.315383911,-27.674461365,\
+-12162.780273438, 12349.539062500, 20.000000000 )
+
+
+# Show the existing CR9114 binding-loop copy
+show cartoon, (((heavy_ref3 or heavy_3GBM3)and resi 28-32) or \
+ ((heavy_ref3 or heavy_3GBM3)and resi 52-59) or \
+ ((heavy_ref3 or heavy_3GBM3)and resi 73-79) or \
+ ((heavy_ref3 or heavy_3GBM3)and resi 100-105))
+
+
+#color orange, heavy_3GBM1 or heavy_3GBM2 or heavy_3GBM3
+#color 0x00AEEF, heavy_ref1 or heavy_ref2 or heavy_ref3
+
+color indium, heavy_3GBM1 or heavy_3GBM2 or heavy_3GBM3
+color lead, heavy_ref1 or heavy_ref2 or heavy_ref3
+
+
+
+# Show mutation sites as sticks, using CSV resi values
+show sticks, (heavy_ref3 or heavy_3GBM3) and chain G and resi 28+29+30+31+52+57+58+59+74+75+77+79
+
+# Color CR9114-only sites blue
+color 0x00AEEF, (heavy_ref3) and chain G and resi 29+31+52+57
+
+# Color CR6261-only sites orange
+color orange, (heavy_3GBM3) and chain G and resi 28+79
+
+# Color parallel sites green
+color yellow, (heavy_ref3 or heavy_3GBM3)and chain G and resi 30+59+74+77
+color green, (heavy_ref3 or heavy_3GBM3)and chain G and resi 58+75
+
+# Color HCR3 
+color lead, heavy_ref3 and chain G and resi 100-105
+color indium, heavy_3GBM3 and chain G and resi 100-105
+
+ray 2400, 2400
+png /Users/Alexandra/Desktop/Github/chimeric_bNAbs/analyze_cocrystal_structure/pymol_images/overlaid_structs_SI_front.png, width=2400, height=2400, dpi=300
+
+### cut below here and paste into script ###
+set_view (\
+     0.893972397,   -0.221520856,    0.389531851,\
+    -0.390136570,    0.042881154,    0.919749916,\
+    -0.220450029,   -0.974201560,   -0.048087839,\
+     0.000230230,   -0.000695750,  -93.280586243,\
+    26.187189102,   79.925582886,  -28.504627228,\
+  -25162.781250000, 25349.539062500,   20.000000000 )
+### cut above here and paste into script ###
+
+ray 2400, 2400
+png /Users/Alexandra/Desktop/Github/chimeric_bNAbs/analyze_cocrystal_structure/pymol_images/overlaid_structs_SI_side.png, width=2400, height=2400, dpi=300

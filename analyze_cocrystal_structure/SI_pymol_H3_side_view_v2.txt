@@ -1,0 +1,186 @@
+reinitialize;
+cd /Users/Alexandra/MIT Dropbox/Alexandra Poret/Desai_lab/CLAM/CHIMERA_analysis/structural_code;
+run pymol_scripts/flatten_obj.py;
+
+
+# ---------------------------------------------------------------------------
+# Load and prepare reference structure
+# ---------------------------------------------------------------------------
+
+load "pymol_scripts/4FQI_no_alternative_aa.pdb", 4FQI_no_alternative_aa
+flatten_obj ref, 4FQI_no_alternative_aa
+color pink, ref
+
+create ha_mol_ref, (chain A or chain B) and 4FQI_no_alternative_aa
+create heavy_ref, chain H and 4FQI_no_alternative_aa
+create light_ref, chain L and 4FQI_no_alternative_aa
+
+select reference_ab, ref and resi 2-120 and chain H and name CA
+
+# ---------------------------------------------------------------------------
+# Load CR9114 HA complex (4FQY) and align its heavy chain to the reference
+# ---------------------------------------------------------------------------
+
+load "pymol_scripts/4FQY_no_alternative_aa.pdb", 4FQY_no_alternative_aa_tmp
+flatten_obj 4FQY_no_alternative_aa, 4FQY_no_alternative_aa_tmp
+color white, 4FQY_no_alternative_aa
+delete 4FQY_no_alternative_aa_tmp
+
+align (4FQY_no_alternative_aa and resi 2-120 and chain H and name CA), \
+      (ref and resi 2-120 and chain H and name CA)
+
+create ha_mol_4FQY, (chain A or chain B) and 4FQY_no_alternative_aa
+create heavy_4FQY, chain H and 4FQY_no_alternative_aa
+create light_4FQY, chain L and 4FQY_no_alternative_aa
+
+# ---------------------------------------------------------------------------
+# Load CR6261 HA complex (3GBM) and align its heavy chain to the reference
+# ---------------------------------------------------------------------------
+
+load "pymol_scripts/3GBM_no_alternative_aa.pdb", 3GBM_no_alternative_aa_tmp
+flatten_obj 3GBM_no_alternative_aa, 3GBM_no_alternative_aa_tmp
+color white, 3GBM_no_alternative_aa
+delete 3GBM_no_alternative_aa_tmp
+
+align (3GBM_no_alternative_aa and resi 2-120 and chain H and name CA), \
+      (ref and resi 2-120 and chain H and name CA)
+
+create ha_mol_3GBM, (chain A or chain B or chain C or chain D) and 3GBM_no_alternative_aa
+create heavy_3GBM, (chain H or chain I or chain L or chain M) and 3GBM_no_alternative_aa
+create light_3GBM, (chain H or chain I or chain L or chain M) and 3GBM_no_alternative_aa
+
+# ---------------------------------------------------------------------------
+# Define the local HA region and make a cartoon copy
+# ---------------------------------------------------------------------------
+
+select ha_h3_surf, (ha_mol_4FQY and (all within 20 of reference_ab))
+create ha_h3_cartoon, ha_h3_surf
+
+# Start with all representations hidden
+hide everything, all
+
+# Carve the surface on the full HA object around the reference antibody.
+# The named selection is required for surface_carve_selection.
+select ha_surface_anchor, reference_ab
+set surface_carve_selection, ha_surface_anchor, ha_mol_4FQY
+set surface_carve_cutoff, 20, ha_mol_4FQY
+
+show surface, ha_mol_4FQY
+color white, ha_mol_4FQY
+set transparency, 0.8, ha_mol_4FQY
+set transparency_mode, 3
+rebuild ha_mol_4FQY
+
+# Show the local HA cartoon over the carved surface
+show cartoon, ha_h3_cartoon
+color aquamarine, ha_h3_cartoon
+
+# ---------------------------------------------------------------------------
+# Style and display antibody loops
+# ---------------------------------------------------------------------------
+
+set cartoon_side_chain_helper, off, heavy_4FQY
+set cartoon_side_chain_helper, off, heavy_3GBM
+set cartoon_loop_radius, 0.3
+set cartoon_rect_length, 0.5
+set stick_radius, 0.25
+
+set lead, [0.45, 0.45, 0.48]
+set indium, [0.70, 0.43, 0.43]
+
+color lead, heavy_4FQY
+color indium, heavy_3GBM
+
+#show cartoon, (heavy_4FQY and chain H and (resi 28-32 or resi 52-58 or resi 73-79 or resi 100-106))
+#show cartoon, (heavy_3GBM and chain H and (resi 28-32 or resi 52-58 or resi 73-79 or resi 100-106))
+
+show cartoon, (heavy_4FQY and chain H and (resi 100-106))
+show cartoon, (heavy_3GBM and chain H and (resi 100-106))
+
+
+show sticks, (heavy_4FQY and chain H and ( resi 100-106))
+show sticks, (heavy_3GBM and chain H and ( resi 100-106))
+
+# Additional HA residues shown as sticks
+show sticks, ha_h3_cartoon and chain B and resi 18+19+21+41
+
+# ---------------------------------------------------------------------------
+# Distance measurements
+# ---------------------------------------------------------------------------
+
+distance measure01, (/ha_h3_cartoon//B/ASP`19/OD2), (/heavy_4FQY//H/TYR`105/OH)
+distance measure02, (/ha_h3_cartoon//B/ILE`18/O),   (/heavy_4FQY//H/TYR`103/OH)
+distance measure03, (/ha_h3_cartoon//B/THR`41/CG2), (/heavy_4FQY//H/TYR`102/OH)
+#distance measure04, (/heavy_4FQY//H/TYR`102/O),     (/heavy_4FQY//H/SER`52/OG)
+#distance measure05, (/ha_h3_cartoon//B/TRP`21/NE1), (/heavy_4FQY//H/PHE`55/CD1)
+
+#show sticks, /heavy_4FQY//H/SER`52
+#show sticks, /heavy_4FQY//H/PHE`55
+show sticks, /heavy_4FQY//H/TYR`102
+
+set dash_width, 5
+set label_size, 38
+set float_labels, on
+
+# ---------------------------------------------------------------------------
+# Restore manually moved positions for the first three measurement labels
+# Note: this edits PyMOL's internal session data.
+# ---------------------------------------------------------------------------
+
+python
+import os
+from pymol import cmd
+
+outdir = "/Users/Alexandra/Desktop/Github/chimeric_bNAbs/analyze_cocrystal_structure/pymol_images"
+os.makedirs(outdir, exist_ok=True)
+
+positions = {
+    "measure01": (-1.9556285, -1.2914598, 1.0213110),
+    "measure02": (-1.2094742, -1.3287311, 0.6441256),
+    "measure03": ( 0.7456121, -0.1104836, 1.2441264),
+}
+
+for name, offset in positions.items():
+    session = cmd.get_session(name, partial=1)
+    obj = next(item for item in session["names"] if item[0] == name)
+    label_record = obj[5][2][0][8][0]
+    label_record[0] = 1
+    label_record[4:7] = list(offset)
+    cmd.set_session(session, partial=1)
+
+python end
+
+# ---------------------------------------------------------------------------
+# Figure rendering settings
+# ---------------------------------------------------------------------------
+
+bg_color white
+set ray_opaque_background, off
+set depth_cue, 0
+set ray_trace_mode, 1
+set spec_direct, 0.25
+set orthoscopic, 1
+set ambient, 0.1
+set ray_max_passes, 100
+set transparency_mode, 3
+
+# ---------------------------------------------------------------------------
+# FRONT view
+# ---------------------------------------------------------------------------
+
+set_view (\
+    -0.453963608,   -0.551996291,    0.699435711,\
+    -0.516858041,   -0.476284921,   -0.711348593,\
+     0.725790799,   -0.684433877,   -0.069087125,\
+    -0.000185892,   -0.000344004,  -60.105663300,\
+   -19.885601044,   66.658393860,  -24.391426086,\
+    21.772155762,   98.370368958,   20.000000000 )
+### cut above here and paste into script ###
+
+# Reset clipping around the displayed molecular objects after applying the saved view
+clip atoms, 5, (ha_mol_4FQY or heavy_4FQY or heavy_3GBM)
+set label_color, black
+png /Users/Alexandra/Desktop/Github/chimeric_bNAbs/analyze_cocrystal_structure/pymol_images/h3_overlay_structures_side.png, width=16 in, height=8 in, dpi=300, ray=1
+
+hide labels
+png /Users/Alexandra/Desktop/Github/chimeric_bNAbs/analyze_cocrystal_structure/pymol_images/h3_overlay_structures_side_nolabels.png, width=16 in, height=8 in, dpi=300, ray=1

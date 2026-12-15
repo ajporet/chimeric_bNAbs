@@ -1,0 +1,215 @@
+reinitialize;
+cd /Users/Alexandra/Desktop/Github/chimeric_bNAbs/analyze_cocrystal_structure;
+run pymol_scripts/flatten_obj.py;
+run pymol_scripts/color_by_closeness_greys.py;
+set cartoon_side_chain_helper, 1;
+
+# Load in reference object so I can do alignments later 
+load /Users/Alexandra/MIT Dropbox/Alexandra Poret/Desai_lab/CLAM/CHIMERA_analysis/structural_code/pymol_scripts/4FQI_no_alternative_aa.pdb;
+flatten_obj ref, 4FQI_no_alternative_aa
+color white, ref
+create ha_mol_ref, ((chain A or chain B) and 4FQI_no_alternative_aa)
+create heavy_ref1, ((chain H) and ref)
+create heavy_ref2, ((chain N) and ref)
+create heavy_ref3, ((chain G) and ref)
+
+# Load in H5 CR6261 binder for overlay purposes 
+load /Users/Alexandra/MIT Dropbox/Alexandra Poret/Desai_lab/CLAM/CHIMERA_analysis/structural_code/pymol_scripts/3GBM_no_alternative_aa.pdb, 3GBM_no_alternative_aa_tmp;
+flatten_obj 3GBM_no_alternative_aa, 3GBM_no_alternative_aa_tmp
+color white, 3GBM_no_alternative_aa
+delete 3GBM_no_alternative_aa_tmp
+align (3GBM_no_alternative_aa and resi 2-120 and chain H and name ca), (ref and resi 2-120 and chain H and name ca);
+
+select heavy_3GBM, 3GBM_no_alternative_aa and resi 0-120 and chain H 
+create ha_mol_3GBM, ((chain A or chain C or chain B or chain D) and 3GBM_no_alternative_aa)
+create heavy_3GBM1, ((chain H) and 3GBM_no_alternative_aa)
+create heavy_3GBM2, ((chain N) and 3GBM_no_alternative_aa)
+create heavy_3GBM3, ((chain G) and 3GBM_no_alternative_aa)
+
+# Align antibodies 
+align (heavy_3GBM1 and resi 2-120 and name ca), (heavy_ref1 and resi 2-120 and name ca);
+align (heavy_3GBM2 and resi 2-120 and name ca), (heavy_ref2 and resi 2-120 and name ca);
+align (heavy_3GBM3 and resi 2-120 and name ca), (heavy_ref3 and resi 2-120 and name ca);
+
+color magenta, heavy_3GBM1 or heavy_3GBM2 or heavy_3GBM3
+color magenta, heavy_ref1 or heavy_ref2 or heavy_ref3
+
+# Show HA surface representation
+hide everything;
+color white, ref;
+create big_HA, ref and not (chain O or chain N or chain L or chain H or chain I or chain G);
+show surface, big_HA; 
+
+# Get anitbody cartoon overlays 
+show cartoon, ((heavy_ref3 and resi 28-32) or (heavy_ref3 and resi 52-59) or (heavy_ref3 and resi 73-79) or (heavy_ref3 and resi 100-105)) 
+show cartoon, ((heavy_3GBM3 and resi 28-32) or (heavy_3GBM3 and resi 52-59) or (heavy_3GBM3 and resi 73-79) or (heavy_3GBM3 and resi 100-105)) 
+show sticks, ((heavy_ref3 and resi 28-32) or (heavy_ref3 and resi 52-59) or (heavy_ref3 and resi 73-79) or (heavy_ref3 and resi 100-105)) 
+show sticks, ((heavy_3GBM3 and resi 28-32) or (heavy_3GBM3 and resi 52-59) or (heavy_3GBM3 and resi 73-79) or (heavy_3GBM3 and resi 100-105)) 
+
+# Show the loop alignment amino acids
+show sticks, heavy_ref3 and chain G and resi 29+30+31+52+57+59+74+77+75+58
+show sticks, heavy_3GBM3 and chain G and resi 28+30+59+74+77+79+75+58 
+show sticks, heavy_ref3 and chain G and resi 100-105
+show sticks, heavy_3GBM3 and chain G and resi 100-105
+#set cartoon_side_chain_helper, on, heavy_ref3
+#set cartoon_side_chain_helper, on, heavy_3GBM3
+
+
+# Make beta sheets slightly transparent and make sticks look nice 
+select beta_sheets, ss s
+set cartoon_transparency, 0.2, beta_sheets
+set cartoon_side_chain_helper, on, heavy_ref3
+set cartoon_loop_radius, 0.3
+set cartoon_rect_length, 0.5
+set stick_radius, 0.25
+
+
+# Final figure making touches 
+bg_color white
+set ray_opaque_background, off 
+set depth_cue, 0
+set ray_trace_mode, 1
+set spec_direct, 0.25
+set orthoscopic, 1
+set ambient, 0.1
+
+
+
+set_view (\
+    -0.382843137,   -0.087482221,    0.919658601,\
+    -0.923766017,    0.026837120,   -0.381998628,\
+     0.008737059,   -0.995795190,   -0.091090351,\
+     0.001025531,   -0.000619013,  -93.248779297,\
+     8.786924362,   88.315383911,  -27.674461365,\
+  -12162.780273438, 12349.539062500,   20.000000000 )
+
+
+############################################################
+# Mutation labels and two separate images
+#
+# CSV resi values are used below:
+# CR9114-only: 29, 31, 52, 57
+# CR6261-only: 28, 79
+# Parallel:    30, 58, 59, 74, 75, 77
+############################################################
+
+set label_size, 20
+set label_font_id, 7
+set label_outline_color, black
+set label_position, [0, 0, 4]
+
+
+############################################################
+# IMAGE 1: CR9114 structure
+# CR9114-only mutations: blue
+# CR6261-only sites:     orange
+# Parallel mutations:    green
+############################################################
+
+
+# Show the existing CR9114 binding-loop copy
+show cartoon, ((heavy_ref3 and resi 28-32) or \
+               (heavy_ref3 and resi 52-59) or \
+               (heavy_ref3 and resi 73-79) or \
+               (heavy_ref3 and resi 100-105))
+
+# Show mutation sites as sticks, using CSV resi values
+show sticks, heavy_ref3 and chain G and resi 28+29+30+31+52+57+58+59+74+75+77+79
+
+# Color CR9114-only sites blue
+color 0x00AEEF, heavy_ref3 and chain G and resi 29+31+52+57
+
+# Color CR6261-only sites orange
+color orange, heavy_ref3 and chain G and resi 28+79
+
+# Color parallel sites green
+color yellow, heavy_ref3 and chain G and resi 30+59+74+77
+color green, heavy_ref3 and chain G and resi 58+75
+
+# Color HCR3 
+color red, heavy_ref3 and chain G and resi 100-105
+
+
+# CR9114-only labels
+label (heavy_ref3 and chain G and resi 29 and name CA), "S30"
+label (heavy_ref3 and chain G and resi 31 and name CA), "N36"
+label (heavy_ref3 and chain G and resi 52 and name CA), "S57"
+label (heavy_ref3 and chain G and resi 57 and name CA), "S64"
+
+# CR6261-only labels
+label (heavy_ref3 and chain G and resi 28 and name CA), "T29"
+label (heavy_ref3 and chain G and resi 79 and name CA), "A87"
+
+# Parallel labels: CR9114/CR6261 nomenclature where substitutions differ
+label (heavy_ref3 and chain G and resi 30 and name CA), "N35"
+label (heavy_ref3 and chain G and resi 58 and name CA), "T65"
+label (heavy_ref3 and chain G and resi 59 and name CA), "A66"
+label (heavy_ref3 and chain G and resi 74 and name CA), "I82"
+label (heavy_ref3 and chain G and resi 75 and name CA), "F83"
+label (heavy_ref3 and chain G and resi 77 and name CA), "N85"
+
+# Label HCDR3
+label (heavy_ref3 and chain G and resi 105 and name CA), "HCDR3"
+set label_color, red,    (heavy_ref3 and chain G and resi 105 and name CA)
+
+iterate_state 1, (heavy_ref3 and chain G and name CA and resi 105+28+29+30+31+52+57+58+59+74+75+77+79), print(model, chain, resi, name, s['label_placement_offset'])
+
+
+# Match label colors to the mutation-site categories
+set label_color, 0x00AEEF, (heavy_ref3 and chain G and resi 29+31+52+57 and name CA)
+set label_color, orange,   (heavy_ref3 and chain G and resi 28+79 and name CA)
+set label_color, yellow,   (heavy_ref3 and chain G and resi 30+59+74+77 and name CA)
+set label_color, green,    (heavy_ref3 and chain G and resi 58+75 and name CA)
+
+show labels, heavy_ref3 and chain G and resi 28+29+30+31+52+57+58+59+74+75+77+79 and name CA
+
+color_by_closeness big_HA, heavy_ref3, 5.0, 2.0;
+
+hide everything, heavy_3GBM3;
+
+alter_state 1, (heavy_ref3 and chain G and resi 28 and name CA), s['label_placement_offset'] = (-1.335306287, -3.402775765,  0.788732052)
+alter_state 1, (heavy_ref3 and chain G and resi 29 and name CA), s['label_placement_offset'] = (-1.367018938, -3.249185801, -0.175600410)
+alter_state 1, (heavy_ref3 and chain G and resi 30 and name CA), s['label_placement_offset'] = (-1.6194723844, -2.8514872, -4.392297)
+alter_state 1, (heavy_ref3 and chain G and resi 31 and name CA), s['label_placement_offset'] = (-2.553447247, -6.194102764,  0.196138472)
+alter_state 1, (heavy_ref3 and chain G and resi 52 and name CA), s['label_placement_offset'] = (-1.358761787, -3.755243778,  2.030055523)
+alter_state 1, (heavy_ref3 and chain G and resi 57 and name CA), s['label_placement_offset'] = ( 0.635429144,  0.596323371,  3.914658070)
+alter_state 1, (heavy_ref3 and chain G and resi 58 and name CA), s['label_placement_offset'] = ( 1.345117450,  3.327837467, -0.375360578)
+alter_state 1, (heavy_ref3 and chain G and resi 59 and name CA), s['label_placement_offset'] = ( 1.43040097, 3.15507826, 1.21018)
+alter_state 1, (heavy_ref3 and chain G and resi 74 and name CA), s['label_placement_offset'] = ( 2.524724245,  6.059051991,  0.080247156)
+alter_state 1, (heavy_ref3 and chain G and resi 75 and name CA), s['label_placement_offset'] = ( 0.226011485,  1.153515577, -2.555666447)
+alter_state 1, (heavy_ref3 and chain G and resi 77 and name CA), s['label_placement_offset'] = (-1.800732255, -3.835456610, -2.095817089)
+alter_state 1, (heavy_ref3 and chain G and resi 79 and name CA), s['label_placement_offset'] = ( 1.172782302,  2.517515421,  1.282955408)
+alter_state 1, (heavy_ref3 and chain G and resi 105 and name CA), s['label_placement_offset'] = (-2.103038311, -4.893633843, -0.710264326)
+
+
+heavy_ref3 G 52 CA (-1.3587617874145508, -3.7552437782287598, 2.030055522918701)
+heavy_ref3 G 57 CA (0.6354291439056396, 0.5963233709335327, 3.9146580696105957)
+heavy_ref3 G 58 CA (1.345117449760437, 3.3278374671936035, -0.3753605782985687)
+heavy_ref3 G 59 CA (1.4304009675979614, 3.155078172683716, 1.2101799249649048)
+heavy_ref3 G 74 CA (2.524724245071411, 6.059051990509033, 0.08024715632200241)
+heavy_ref3 G 75 CA (0.2260114848613739, 1.1535155773162842, -2.555666446685791)
+
+
+rebuild
+
+### cut below here and paste into script ###
+set_view (\
+    -0.382843137,   -0.087482221,    0.919658601,\
+    -0.923766017,    0.026837120,   -0.381998628,\
+     0.008737059,   -0.995795190,   -0.091090351,\
+     0.001025531,   -0.000619013, -114.149200439,\
+     8.786924362,   88.315383911,  -27.674461365,\
+  -12141.879882812, 12370.439453125,   20.000000000 )
+### cut above here and paste into script ###
+
+set label_size, 46
+set ray_shadows, 1
+set ambient, 0.08
+set direct, 0.45
+
+ray 2400, 2400
+png /Users/Alexandra/Desktop/Github/chimeric_bNAbs/analyze_cocrystal_structure/pymol_images/CR9114_colored_by_SNV.png, width=2400, height=2400, dpi=300
+
+##############################################################################
+##############################################################################
+##############################################################################

@@ -1,0 +1,327 @@
+LOCUS       pdJA1:_CR9114_ccdB_v2   7332 bp ds-DNA     circular     31-DEC-2025
+DEFINITION  .
+FEATURES             Location/Qualifiers
+     primer_bind     complement(2..29)
+                     /label="T7"
+                     /ApEinfo_revcolor="#85dae9"
+                     /ApEinfo_fwdcolor="#85dae9"
+     promoter        complement(3..21)
+                     /label="T7 promoter"
+                     /ApEinfo_revcolor="#c6c9d1"
+                     /ApEinfo_fwdcolor="#c6c9d1"
+                     /note="note: promoter for bacteriophage T7 RNA polymerase"
+     primer_bind     complement(28..44)
+                     /label="M13 fwd"
+                     /ApEinfo_revcolor="#a020f0"
+                     /ApEinfo_fwdcolor="#a020f0"
+                     /note="note: common sequencing primer, one of multiple similar variants"
+     primer_bind     complement(28..45)
+                     /label="M13-fwd"
+                     /ApEinfo_revcolor="#85dae9"
+                     /ApEinfo_fwdcolor="#85dae9"
+     CDS             116..184
+                     /label="LacZ alpha"
+                     /ApEinfo_revcolor="#84b0dc"
+                     /ApEinfo_fwdcolor="#84b0dc"
+     rep_origin      202..508
+                     /label="F1 ori"
+                     /ApEinfo_revcolor="#9eafd2"
+                     /ApEinfo_fwdcolor="#9eafd2"
+     CDS             complement(697..1417)
+                     /ApEinfo_revcolor="#84b0dc"
+                     /ApEinfo_fwdcolor="#84b0dc"
+                     /translation="MSVINFTGSSGPLVKVCGLQSTEAAECALDSDADLLGIICVPNRKRTIDPVIARKISSLVKAYKNSSGTPKYLVGVFRNQPKEDVLALVNDYGIDIVQLHGDESWQEYQEFLGLPVIKRLVFPKDCNILLSAASQKPHSFIPLFDSEAGGTGELLDWNSISDWVGRQESPESLHFMLAGGLTPENVGDALRLNGVIGVDVSGGVETNGVKDSNKIANFVKNAKK*VITE*YLFKYCLCTC"
+     gene            complement(697..1519)
+                     /label="TRP1"
+                     /ApEinfo_revcolor="#85dae9"
+                     /ApEinfo_fwdcolor="#85dae9"
+     CDS             complement(743..1417)
+                     /label="TRP1"
+                     /ApEinfo_revcolor="#f58a5e"
+                     /ApEinfo_fwdcolor="#f58a5e"
+                     /note="codon_start: 1 gene: S. cerevisiae TRP1 note: yeast auxotrophic marker product: phosphoribosylanthranilate isomerase, required for tryptophan biosynthesis transl_table: 1 translation: MSVINFTGSSGPLVKVCGLQSTEAAECALDSDADLLGIICVPNRKRTIDPVIARKISSLVKAYKNSSGTPKYLVGVFRNQPKEDVLALVNDYGIDIVQLHGDESWQEYQEFLGLPVIKRLVFPKDCNILLSAASQKPHSFIPLFDSEAGGTGELLDWNSISDWVGRQESPESLHFMLAGGLTPENVGDALRLNGVIGVDVSGGVETNGVKDSNKIANFVKNAKK*"
+     promoter        complement(1418..1698)
+                     /label="TRP1 promoter"
+                     /ApEinfo_revcolor="#c6c9d1"
+                     /ApEinfo_fwdcolor="#c6c9d1"
+                     /note="gene: S. cerevisiae TRP1"
+     misc_feature    1957..2460
+                     /label="CEN/ARS"
+                     /ApEinfo_revcolor="#454f59"
+                     /ApEinfo_fwdcolor="#454f59"
+                     /note="note: S. cerevisiae CEN6 centromere fused to an autonomously replicating sequence"
+                     /benchling_strand="none"
+     rep_origin      complement(1960..2470)
+                     /label="CEN-ARS pRS"
+                     /ApEinfo_revcolor="#ff9ccd"
+                     /ApEinfo_fwdcolor="#ff9ccd"
+     promoter        2497..2601
+                     /label="AmpR promoter"
+                     /ApEinfo_revcolor="#c6c9d1"
+                     /ApEinfo_fwdcolor="#c6c9d1"
+                     /note="gene: bla"
+     CDS             2602..2670
+                     /label="AmpR"
+                     /ApEinfo_revcolor="#b7e6d7"
+                     /ApEinfo_fwdcolor="#b7e6d7"
+                     /note="codon_start: 1 gene: bla note: confers resistance to ampicillin, carbenicillin, and related antibiotics product: β-lactamase transl_table: 1 translation: MSIQHFRVALIPFFAAFCLPVFA,HPETLVKVKDAEDQLGARVGYIELDLNSGKILESFRPEERFPMMSTFKVLLCGAVLSRIDAGQEQLGRRIHYSQNDLVEYSPVTEKHLTDGMTVRELCSAAITMSDNTAANLLLTTIGGPKELTAFLHNMGDHVTRLDRWEPELNEAIPNDERDTTMPVAMATTLRKLLTGELLTLASRQQLIDWMEADKVAGPLLRSALPAGWFIADKSGAGERGSRGIIAALGPDGKPSRIVVIYTTGSQATMDERNRQIAEIGASLIKHW*"
+     CDS             2671..3462
+                     /label="AmpR"
+                     /ApEinfo_revcolor="#b7e6d7"
+                     /ApEinfo_fwdcolor="#b7e6d7"
+                     /note="codon_start: 1 gene: bla note: confers resistance to ampicillin, carbenicillin, and related antibiotics product: β-lactamase transl_table: 1 translation: MSIQHFRVALIPFFAAFCLPVFA,HPETLVKVKDAEDQLGARVGYIELDLNSGKILESFRPEERFPMMSTFKVLLCGAVLSRIDAGQEQLGRRIHYSQNDLVEYSPVTEKHLTDGMTVRELCSAAITMSDNTAANLLLTTIGGPKELTAFLHNMGDHVTRLDRWEPELNEAIPNDERDTTMPVAMATTLRKLLTGELLTLASRQQLIDWMEADKVAGPLLRSALPAGWFIADKSGAGERGSRGIIAALGPDGKPSRIVVIYTTGSQATMDERNRQIAEIGASLIKHW*"
+     rep_origin      3557..4239
+                     /label="ColE1 origin"
+                     /ApEinfo_revcolor="#9eafd2"
+                     /ApEinfo_fwdcolor="#9eafd2"
+     rep_origin      3633..4221
+                     /label="ori"
+                     /ApEinfo_revcolor="#ffef86"
+                     /ApEinfo_fwdcolor="#ffef86"
+                     /note="direction: RIGHT note: high-copy-number ColE1/pMB1/pBR322/pUC origin of replication"
+     protein_bind    4509..4530
+                     /label="CAP binding site"
+                     /ApEinfo_revcolor="#31849b"
+                     /ApEinfo_fwdcolor="#31849b"
+                     /note="bound_moiety: E. coli catabolite activator protein note: CAP binding activates transcription in the presence of cAMP."
+                     /benchling_strand="none"
+     promoter        4545..4550
+                     /label="lac promoter"
+                     /ApEinfo_revcolor="#c6c9d1"
+                     /ApEinfo_fwdcolor="#c6c9d1"
+                     /note="note: promoter for the E. coli lac operon"
+     promoter        4545..4575
+                     /label="lac promoter"
+                     /ApEinfo_revcolor="#c7b0e3"
+                     /ApEinfo_fwdcolor="#c7b0e3"
+     promoter        4551..4568
+                     /label="lac promoter"
+                     /ApEinfo_revcolor="#c6c9d1"
+                     /ApEinfo_fwdcolor="#c6c9d1"
+                     /note="note: promoter for the E. coli lac operon"
+     promoter        4569..4575
+                     /label="lac promoter"
+                     /ApEinfo_revcolor="#c6c9d1"
+                     /ApEinfo_fwdcolor="#c6c9d1"
+                     /note="note: promoter for the E. coli lac operon"
+     misc_binding    4579..4601
+                     /label="LacO"
+                     /ApEinfo_revcolor="#84b0dc"
+                     /ApEinfo_fwdcolor="#84b0dc"
+     protein_bind    4583..4599
+                     /label="lac operator"
+                     /ApEinfo_revcolor="#31849b"
+                     /ApEinfo_fwdcolor="#31849b"
+                     /note="bound_moiety: lac repressor encoded by lacI note: The lac repressor binds to the lac operator to inhibit transcription in E. coli. This inhibition can be relieved by adding lactose or isopropyl-β-D-thiogalactopyranoside (IPTG)."
+                     /benchling_strand="none"
+     primer_bind     4607..4623
+                     /label="M13 rev"
+                     /ApEinfo_revcolor="#a020f0"
+                     /ApEinfo_fwdcolor="#a020f0"
+                     /note="note: common sequencing primer, one of multiple similar variants"
+     primer_bind     4607..4627
+                     /label="M13-rev"
+                     /ApEinfo_revcolor="#85dae9"
+                     /ApEinfo_fwdcolor="#85dae9"
+     promoter        4644..4662
+                     /label="T3 promoter"
+                     /ApEinfo_revcolor="#9eafd2"
+                     /ApEinfo_fwdcolor="#9eafd2"
+     promoter        4644..4662
+                     /label="T3 promoter"
+                     /ApEinfo_revcolor="#c6c9d1"
+                     /ApEinfo_fwdcolor="#c6c9d1"
+                     /note="note: promoter for bacteriophage T3 RNA polymerase"
+     primer_bind     4645..4664
+                     /label="T3"
+                     /ApEinfo_revcolor="#85dae9"
+                     /ApEinfo_fwdcolor="#85dae9"
+     promoter        4688..5356
+                     /label="GAL1-10 promoter"
+                     /ApEinfo_revcolor="#f58a5e"
+                     /ApEinfo_fwdcolor="#f58a5e"
+     promoter        4692..5356
+                     /label="GAL1,10 promoter"
+                     /ApEinfo_revcolor="#c6c9d1"
+                     /ApEinfo_fwdcolor="#c6c9d1"
+                     /note="gene: GAL1 and GAL10 genes of S. cerevisiae note: divergent inducible promoter, regulated by Gal4"
+                     /benchling_strand="none"
+     promoter        4904..5356
+                     /label="GAL1 promoter"
+                     /ApEinfo_revcolor="#f58a5e"
+                     /ApEinfo_fwdcolor="#f58a5e"
+     protein_bind    4908..5025
+                     /label="UAS"
+                     /ApEinfo_revcolor="#31849b"
+                     /ApEinfo_fwdcolor="#31849b"
+                     /note="bound_moiety: Gal4 note: upstream activating sequence mediating Gal4-dependent induction"
+                     /benchling_strand="none"
+     promoter        4908..5349
+                     /label="GAL1 promoter"
+                     /ApEinfo_revcolor="#c7b0e3"
+                     /ApEinfo_fwdcolor="#c7b0e3"
+     CDS             5396..6261
+                     /ApEinfo_revcolor="#84b0dc"
+                     /ApEinfo_fwdcolor="#84b0dc"
+                     /translation="MQLLRCFSIFSVIASVLAQELTTICEQIPSPTLESTPYSLSTTTILANGKAMQGVFEYYKSVTFVSNCGSHPSTTSKGSPINTQYVFKDNSSTIEGRYPYDVPDYALQASGGGGSGGGGSGGGGSASSYVLTQPPAVSGTPGQRVTISCSGSDSNIGRRSVNWYQQFPGTAPKLLIYSNDQRPSVVPDRFSGSKSGTSASLAISGLQSEDEAEYYCAAWDDSLKGAVFGGGTQLTVLSGGGGSGGGGSGGGGSGGGGSGGGGSQVQLVQSGAEVKKPGSSVKVSCKAS"
+     CDS             5675..5686
+                     /label="Factor Xa site"
+                     /ApEinfo_revcolor="#ff9ccd"
+                     /ApEinfo_fwdcolor="#ff9ccd"
+                     /note="codon_start: 1 product: Factor Xa recognition and cleavage site transl_table: 1 translation: IEGR"
+     CDS             5687..5713
+                     /label="HA"
+                     /ApEinfo_revcolor="#ff9ccd"
+                     /ApEinfo_fwdcolor="#ff9ccd"
+                     /note="codon_start: 1 product: HA (human influenza hemagglutinin) epitope tag transl_table: 1 translation: YPYDVPDYA"
+     misc_feature    5777..6106
+                     /label="VL"
+                     /ApEinfo_revcolor="#ffef86"
+                     /ApEinfo_fwdcolor="#ffef86"
+     misc_feature    6185..6260
+                     /label="heavy chain fragment"
+                     /ApEinfo_revcolor="#ff9ccd"
+                     /ApEinfo_fwdcolor="#ff9ccd"
+     misc_feature    complement(6249..6265)
+                     /label="p1"
+                     /ApEinfo_revcolor="#d59687"
+                     /ApEinfo_fwdcolor="#d59687"
+     CDS             6599..6904
+                     /label="ccdB"
+                     /ApEinfo_revcolor="#993366"
+                     /ApEinfo_fwdcolor="#993366"
+                     /note="codon_start: 1 gene: ccdB note: Plasmids containing the ccdB gene cannot be propagated in standard E. coli strains. product: CcdB, a bacterial toxin that poisons DNA gyrase transl_table: 1 translation: MQFKVYTYKRESRYRLFVDVQSDIIDTPGRRMVIPLASARLLSDKVPRELYPVVHIGDESWRMMTTDMASVPVSVIGEEVADLSHRENDIKNAINLMFWGI*"
+     misc_feature    6941..6969
+                     /label="heavy chain fragment"
+                     /ApEinfo_revcolor="#f58a5e"
+                     /ApEinfo_fwdcolor="#f58a5e"
+     CDS             6970..6999
+                     /label="Myc"
+                     /ApEinfo_revcolor="#ff9ccd"
+                     /ApEinfo_fwdcolor="#ff9ccd"
+                     /note="codon_start: 1 product: Myc (human c-Myc proto-oncogene) epitope tag transl_table: 1 translation: EQKLISEEDL"
+ORIGIN
+        1 GCCCTATAGT GAGTCGTATT ACAATTCACT GGCCGTCGTT TTACAACGTC GTGACTGGGA
+       61 AAACCCTGGC GTTACCCAAC TTAATCGCCT TGCAGCACAT CCCCCtTTCG CCAGCTGGCG
+      121 TAATAGCGAA GAGGCCCGCA CCGATCGCCC TTCCCAACAG TTGCGCAGCC TGAATGGCGA
+      181 ATGGACGCGC CCTGTAGCGG CGCATTAAGC GCGGCGGGTG TGGTGGTTAC GCGCAGCGTG
+      241 ACCGCTACAC TTGCCAGCGC CCTAGCGCCC GCTCCTTTCG CTTTCTTCCC TTCCTTTCTC
+      301 GCCACGTTCG CCGGCTTTCC CCGTCAAGCT CTAAATCGGG GGCTCCCTTT AGGGTTCCGA
+      361 TTTAGTGCTT TACGGCACCT CGACCCCAAA AAACTTGATT AGGGTGATGG TTCACGTAGT
+      421 GGGCCATCGC CCTGATAGAC GGTTTTTCGC CCTTTGACGT TGGAGTCCAC GTTCTTTAAT
+      481 AGTGGACTCT TGTTCCAAAC TGGAACAACA CTCAACCCTA TCTCGGTCTA TTCTTTTGAT
+      541 TTATAAGGGA TTTTGCCGAT TTCGGCCTAT TGGTTAAAAA ATGAGCTGAT TTAACAAAAA
+      601 TTTAACGCGA ATTTTAACAA AATATTAACG cTTACAATTT CCTGATGCGG TATTTTCTCC
+      661 TTACGCATCT GTGCGGTATT TCACACCGCA TAGATCGGCA AGTGCACAAA CAATACTTAA
+      721 ATAAATACTA CTCAGTAATA ACCTATTTCT TAGCATTTTT GACGAAATTT GCTATTTTGT
+      781 TAGAGTCTTT TACACCATTT GTCTCCACAC CTCCGCTTAC ATCAACACCA ATAACGCCAT
+      841 TTAATCTAAG CGCATCACCA ACATTTTCTG GCGTCAGTCC ACCAGCTAAC ATAAAATGTA
+      901 AGCTTTCGGG GCTCTCTTGC CTTCCAACCC AGTCAGAAAT CGAGTTCCAA TCCAAAAGTT
+      961 CACCTGTCCC ACCTGCTTCT GAATCAAACA AGGGAATAAA CGAATGAGGT TTCTGTGAAG
+     1021 CTGCACTGAG TAGTATGTTG CAGTCTTTTG GAAATACGAG TCTTTTAATA ACTGGCAAAC
+     1081 CGAGGAACTC TTGGTATTCT TGCCACGACT CATCTCCATG CAGTTGGACG ATATCAATGC
+     1141 CGTAATCATT GACCAGAGCC AAAACATCCT CCTTAGGTTG ATTACGAAAC ACGCCAACCA
+     1201 AGTATTTCGG AGTGCCTGAA CTATTTTTAT ATGCTTTTAC AAGACTTGAA ATTTTCCTTG
+     1261 CAATAACCGG GTCAATTGTT CTCTTTCTAT TGGGCACACA TATAATACCC AGCAAGTCAG
+     1321 CATCGGAATC TAGAGCACAT TCTGCGGCCT CTGTGCTCTG CAAGCCGCAA ACTTTCACCA
+     1381 ATGGACCAGA ACTACCTGTG AAATTAATAA CAGACATACT CCAAGCTGCC TTTGTGTGCT
+     1441 TAATCACGTA TACTCACGTG CTCAATAGTC ACCAATGCCC TCCCTCTTGG CCCTCTCCTT
+     1501 TTCTTTTTTC GACCGAATTA ATTCTTAATC GGCAAAAAAA GAAAAGCTCC GGATCAAGAT
+     1561 TGTACGTAAG GTGACAAGCT ATTTTTCAAT AAAGAATATC TTCCACTACT GCCATCTGGC
+     1621 GTCATAACTG CAAAGTACAC ATATATTACG ATGCTGTtCT ATTAAATGCT TCCTATATTA
+     1681 TATATATAGT AATGTCGTga tcTATGGTGC ACTCTCAGTA CAATCTGCTC TGATGCCGCA
+     1741 TAGTTAAGCC AGCCCCGACA CCCGCCAACA CCCGCTGACG CGCCCTGACG GGCTTGTCTG
+     1801 CTCCCGGCAT CCGCTTACAG ACAAGCTGTG ACCGTCTCCG GGAGCTGCAT GTGTCAGAGG
+     1861 TTTTCACCGT CATCACCGAA ACGCGCGAGA CGAAAGGGCC TCGTGATACG CCTATTTTTA
+     1921 TAGGTTAATG TCATGATAAT AATGGTTTCT TAGACGGATC GCTTGCCTGT AACTTACACG
+     1981 CGCCTCGTAT CTTTTAATGA TGGAATAATT TGGGAATTTA CTCTGTGTTT ATTTATTTTT
+     2041 ATGTTTTGTA TTTGGATTTT AGAAAGTAAA TAAAGAAGGT AGAAGAGTTA CGGAATGAAG
+     2101 AAAAAAAAAT AAACAAAGGT TTAAAAAATT TCAACAAAAA GCGTACTTTA CATATATATT
+     2161 TATTAGACAA GAAAAGCAGA TTAAATAGAT ATACATTCGA TTAACGATAA GTAAAATGTA
+     2221 AAATCACAGG ATTTTCGTGT GTGGTCTTCT ACACAGACAA GATGAAACAA TTCGGCATTA
+     2281 ATACCTGAGA GCAGGAAGAG CAAGATAAAA GGTAGTATTT GTTGGCGATC CCCCTAGAGT
+     2341 CTTTTACATC TTCGGAAAAC AAAAACTATT TTTTCTTTAA TTTCTTTTTT TACTTTCTAT
+     2401 TTTTAATTTA TATATTTATA TTAAAAAATT TAAATTATAA TTATTTTTAT AGCACGTGAT
+     2461 GAAAAGGACC CAGGTGGCAC TTTTCGGGGA AATGTGCGCG GAACCCCTAT TTGTTTATTT
+     2521 TTCTAAATAC ATTCAAATAT GTATCCGCTC ATGAGACAAT AACCCTGATA AATGCTTCAA
+     2581 TAATATTGAA AAAGGAAGAG TATGAGTATT CAACATTTCC GTGTCGCCCT TATTCCCTTT
+     2641 TTTGCGGCAT TTTGCCTTCC TGTTTTTGCT CACCCAGAAA CGCTGGTGAA AGTAAAAGAT
+     2701 GCTGAAGATC AGTTGGGTGC ACGAGTGGGT TACATCGAAC TGGATCTCAA CAGCGGTAAG
+     2761 ATCCTTGAGA GTTTTCGCCC CGAAGAACGT TTTCCAATGA TGAGCACTTT TAAAGTTCTG
+     2821 CTATGTGGCG CGGTATTATC CCGTATTGAC GCCGGGCAAG AGCAACTCGG TCGCCGCATA
+     2881 CACTATTCTC AGAATGACTT GGTTGAGTAC TCACCAGTCA CAGAAAAGCA TCTTACGGAT
+     2941 GGCATGACAG TAAGAGAATT ATGCAGTGCT GCCATAACCA TGAGTGATAA CACTGCGGCC
+     3001 AACTTACTTC TGACAACGAT CGGAGGACCG AAGGAGCTAA CCGCTTTTTT gCACAACATG
+     3061 GGGGATCATG TAACTCGCCT TGATCGTTGG GAACCGGAGC TGAATGAAGC CATACCAAAC
+     3121 GACGAGCGTG ACACCACGAT GCCTGTAGCA ATGGCAACAA CGTTGCGCAA ACTATTAACT
+     3181 GGCGAACTAC TTACTCTAGC TTCCCGGCAA CAATTAATAG ACTGGATGGA GGCGGATAAA
+     3241 GTTGCAGGAC CACTTCTGCG CTCGGCCCTT CCGGCTGGCT GGTTTATTGC TGATAAATCT
+     3301 GGAGCCGGTG AGCGTGGGag cCGCGGTATC ATTGCAGCAC TGGGGCCAGA TGGTAAGCCC
+     3361 TCCCGTATCG TAGTTATCTA CACGACGGGg AGTCAGGCAA CTATGGATGA ACGAAATAGA
+     3421 CAGATCGCTG AGATAGGTGC CTCACTGATT AAGCATTGGT AACTGTCAGA CCAAGTTTAC
+     3481 TCATATATAC TTTAGATTGA TTTAAAACTT CATTTTTAAT TTAAAAGGAT CTAGGTGAAG
+     3541 ATCCTTTTTG ATAATCTCAT GACCAAAATC CCTTAACGTG AGTTTTCGTT CCACTGAGCG
+     3601 TCAGACCCCG TAGAAAAGAT CAAAGGATCT TCTTGAGATC CTTTTTTTCT GCGCGTAATC
+     3661 TGCTGCTTGC AAACAAAAAA ACCACCGCTA CCAGCGGTGG TTTGTTTGCC GGATCAAGAG
+     3721 CTACCAACTC TTTTTCCGAA GGTAACTGGC TTCAGCAGAG CGCAGATACC AAATACTGTt
+     3781 CTTCTAGTGT AGCCGTAGTT AGGCCACCAC TTCAAGAACT CTGTAGCACC GCCTACATAC
+     3841 CTCGCTCTGC TAATCCTGTT ACCAGTGGCT GCTGCCAGTG GCGATAAGTC GTGTCTTACC
+     3901 GGGTTGGACT CAAGACGATA GTTACCGGAT AAGGCGCAGC GGTCGGGCTG AACGGGGGGT
+     3961 TCGTGCACAC AGCCCAGCTT GGAGCGAACG ACCTACACCG AACTGAGATA CCTACAGCGT
+     4021 GAGCtaTGAG AAAGCGCCAC GCTTCCCGAA GGGAGAAAGG CGGACAGGTA TCCGGTAAGC
+     4081 GGCAGGGTCG GAACAGGAGA GCGCACGAGG GAGCTTCCAG GGGGaAACGC CTGGTATCTT
+     4141 TATAGTCCTG TCGGGTTTCG CCACCTCTGA CTTGAGCGTC GATTTTTGTG ATGCTCGTCA
+     4201 GGGGGGCgGA GCCTATGGAA AAACGCCAGC AACGCGGCCT TTTTACGGTT CCTGGCCTTT
+     4261 TGCTGGCCTT TTGCTCACAT GTTCTTTCCT GCGTTATCCC CTGATTCTGT GGATAACCGT
+     4321 ATTACCGCCT TTGAGTGAGC TGATACCGCT CGCCGCAGCC GAACGACCGA GCGCAGCGAG
+     4381 TCAGTGAGCG AGGAAGCGGA AGAGCGCCCA ATACGCAAAC CGCCTCTCCC CGCGCGTTGG
+     4441 CCGATTCATT AATGCAGCTG GCACGACAGG TTTCCCGACT GGAAAGCGGG CAGTGAGCGC
+     4501 AACGCAATTA ATGTGAGTTA gCTCACTCAT TAGGCACCCC AGGCTTTACA CTTTATGCTT
+     4561 CCGGCTCgTA TGTTGTGTGG AATTGTGAGC GGATAACAAT TTCACACAGG AAACAGCTAT
+     4621 GACCATGATT ACGCCAAGCT CGaAATTAAC CCTCACTAAA GGGAACAAAA GCTGGTACCa
+     4681 attccTTGAA TTTTCAAAAA TTCTTACTTT TTTTTTGGAT GGACGCAAAG AAGTTTAATA
+     4741 ATCATATTAC ATGGCATTAC CACCATATAC ATATCCATAT ACATATCCAT ATCTAATCTT
+     4801 ACTTATATGT TGTGGAAATG TAAAGAGCCC CATTATCTTA GCCTAAAAAA ACCTTCTCTT
+     4861 TGGAACTTTC AGTAATACGC TTAACTGCTC ATTGCTATAT TGAAGTACGG ATTAGAAGCC
+     4921 GCCGAGCGGG TGACAGCCCT CCGAAGGAAG ACTCTCCTCC GTGCGTCCTC GTCTTCACCG
+     4981 GTCGCGTTCC TGAAACGCAG ATGTGCCTCG CGCCGCACTG CTCCGAACAA TAAAGATTCT
+     5041 ACAATACTAG CTTTTATGGT TATGAAGAGG AAAAATTGGC AGTAACCTGG CCCCACAAAC
+     5101 CTTCAAATGA ACGAATCAAA TTAACAACCA TAGGATGATA ATGCGATTAG TTTTTTAGCC
+     5161 TTATTTCTGG GGTAATTAAT CAGCGAAGCG ATGATTTTTG ATCTATTAAC AGATATATAA
+     5221 ATGCAAAAAC TGCATAACCA CTTTAACTAA TACTTTCAAC ATTTTCGGTT TGTATTACTT
+     5281 CTTATTCAAA TGTAATAAAA GTATCAACAA AAAATTGTTA ATATACCTCT ATACTTTAAC
+     5341 GTCAAGGAGA AAAAACCCCG GATCGAATTC CCTACTTCAT ACATTTTCAA TTAAGATGCA
+     5401 GTTACTTCGC TGTTTTTCAA TATTTTCTGT TATTGCTTCA GTTTTAGCAC AGGAACTGAC
+     5461 AACTATATGC GAGCAAATCC CCTCACCAAC TTTAGAATCG ACGCCGTACT CTTTGTCAAC
+     5521 GACTACTATT TTGGCCAACG GGAAGGCAAT GCAAGGAGTT TTTGAATATT ACAAATCAGT
+     5581 AACGTTTGTC AGTAATTGCG GTTCTCACCC CTCAACAACT AGCAAAGGCA GCCCCATAAA
+     5641 CACACAGTAT GTTTTTAAGG ACAATAGCTC GACGATTGAA GGTAGATACC CATACGACGT
+     5701 TCCAGACTAC GCTCTGCAGG CTAGTGGTGG TGGTGGTTCT GGTGGTGGTG GTTCTGGTGG
+     5761 TGGTGGTTCT GCTAGCTCAT ATGTCTTAAC ACAACCACCA GCTGTTAGCG GGACGCCTGG
+     5821 TCAGCGTGTG ACTATATCCT GCTCCGGCTC AGATAGTAAC ATTGGCCGTC GTTCAGTTAA
+     5881 TTGGTACCAG CAATTTCCAG GGACCGCGCC TAAATTGCTT ATATACTCCA ACGACCAGCG
+     5941 TCCTAGTGTA GTGCCGGACA GATTCTCCGG ATCTAAAAGC GGTACGAGCG CATCCTTGGC
+     6001 TATATCAGGC TTGCAATCAG AGGACGAAGC TGAGTATTAC TGTGCCGCCT GGGACGATTC
+     6061 CTTGAAAggg gcagtcttcg gtggaggaac gcaattaacc gtattaAGTG GTGGAGGCGG
+     6121 ATCAGGCGGT GGAGGTTCTG GCGGAGGAGG TAGTGGAGGT GGCGGAAGTG GCGGCGGAGG
+     6181 TTCAcaggtt cagctggtac aaagcggggc cgaggtaaag aagCCGGGAA GCTCCGTAAA
+     6241 AGTGTCATGC AAAGCCTCCG GTGGTCgaga ccATAGTAAA AGCCAGATAA CAGTATGCGT
+     6301 ATTTGCGCGC TGATTTTTGC GGTATAAGAA TATATACTGA TATGTATACC CGAAGTATGT
+     6361 CAAAAAGAGG TATGCTATGA AGCAGCGTAT TACAGTGACA GTTGACAGCG ACAGCTATCA
+     6421 GTTGCTCAAG GCATATATGA TGTCAATATC TCCGGTCTGG TAAGCACAAC CATGCAGAAT
+     6481 GAAGCCCGTC GTCTGCGTGC CGAACGCTGG AAAGCGGAAA ATCAGGAAGG GATGGCTGAG
+     6541 GTCGCCCGGT TTATTGAAAT GAACGGCTCT TTTGCTGACG AGAACAGGGG CTGGTGAAAT
+     6601 GCAGTTTAAG GTTTACACCT ATAAAAGAGA GAGCCGTTAT CGTCTGTTTG TGGATGTACA
+     6661 GAGTGATATT ATTGACACGC CCGGGCGACG GATGGTGATC CCCCTGGCCA GTGCACGTCT
+     6721 GCTGTCAGAT AAAGTCCCCC GTGAACTTTA CCCGGTGGTG CATATCGGGG ATGAAAGCTG
+     6781 GCGCATGATG ACCACCGATA TGGCCAGTGT GCCGGTgTCC GTTATCGGGG AAGAAGTGGC
+     6841 TGATCTCAGC CACCGCGAAA ATGACATCAA AAACGCCATT AACCTGATGT TCTGGGGAAT
+     6901 ATAAATGTCA GGCTCCCTTA TACACAGCCA GTCggtctcG GTCAAGGCAC AACGGTAACT
+     6961 GTCTCTAGCG AACAAAAGCT TATTTCTGAA GAAGACTTGT AACTCGAGAT CTGATAACAA
+     7021 CAGTGTAGAT GTAACAAAAT CGACTTTGTT CCCACTGTAC TTGGTACTTA GCTCGTACAA
+     7081 AATACAATAT ACTTTTCATT TCTCCGTAAA CAACATGTTT TCCCATGTAA TATCCTTTTC
+     7141 TATTTTTCGT TCCGTTACCA ACTTTACACA TACTTTATAT AGCTATTCAC TTCTATACAC
+     7201 TAAAAAACTA AGACAATTTT AATTTTGCTG CCTGCCATAT TTCAATTTGT TATAAATTCC
+     7261 TATAATTTAT CCTATTAGTA GCTAAAAAAA GATGAATGTG AATCGAATCC TAAGAGAATT
+     7321 GAGCTCCAAT TC
+//

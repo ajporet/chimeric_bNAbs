@@ -1,0 +1,44 @@
+# Matplotlib style for Poret and Ascensao et al. 2026
+
+# Figure sizes 
+figure.figsize: 3.375, 2.531  # ratio=1.33333
+figure.autolayout: True
+
+# Axes grid and linewidth 
+axes.grid: False
+axes.linewidth: 0.5
+grid.linewidth: 0.5
+lines.linewidth: 0.8
+lines.markersize: 3
+axes.edgecolor: black
+
+# Tick parameters 
+xtick.major.pad: 3
+ytick.major.pad: 3
+xtick.major.size: 4
+ytick.major.size: 4
+xtick.major.width: 0.8
+ytick.major.width: 0.8
+xtick.direction: out
+ytick.direction: out
+
+# Color scheme
+image.cmap: plasma
+
+# Font sizes
+axes.labelsize: 10
+xtick.labelsize: 10
+ytick.labelsize: 10
+legend.fontsize: 10
+font.size: 10
+
+# Font Family: use Arial as primary sans-serif
+font.family: sans-serif
+font.sans-serif: Arial, DejaVu Sans, Helvetica, Lucida Grande, Verdana, Geneva, Lucid, Avant Garde, sans-serif
+mathtext.fontset: dejavusans  # or 'stixsans' if available
+
+# Figure saving parameters 
+savefig.transparent: True
+savefig.bbox: tight
+savefig.pad_inches: 0.01
+savefig.dpi: 300

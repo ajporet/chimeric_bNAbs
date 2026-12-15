@@ -1,0 +1,172 @@
+reinitialize
+
+cd /Users/Alexandra/Desktop/Github/chimeric_bNAbs/analyze_cocrystal_structure
+
+run pymol_scripts/flatten_obj.py
+run pymol_scripts/color_by_closeness_greys.py
+
+set cartoon_side_chain_helper, 1
+
+############################################################
+# Load reference structure
+############################################################
+
+load "/Users/Alexandra/MIT Dropbox/Alexandra Poret/Desai_lab/CLAM/CHIMERA_analysis/structural_code/pymol_scripts/4FQI_no_alternative_aa.pdb", 4FQI_no_alternative_aa
+flatten_obj ref, 4FQI_no_alternative_aa
+
+############################################################
+# Load 3GBM and align its full structure to the reference
+#
+# Important: align the complete 3GBM object before creating
+# the separate HA and antibody objects. This keeps the HA
+# surface and antibody in the same transformed coordinate frame.
+############################################################
+
+load "/Users/Alexandra/MIT Dropbox/Alexandra Poret/Desai_lab/CLAM/CHIMERA_analysis/structural_code/pymol_scripts/3GBM_no_alternative_aa.pdb", 3GBM_no_alternative_aa_tmp
+flatten_obj 3GBM_no_alternative_aa, 3GBM_no_alternative_aa_tmp
+delete 3GBM_no_alternative_aa_tmp
+
+# Align CR6261 chain G to reference antibody chain G
+align (3GBM_no_alternative_aa and chain G and resi 2-120 and name CA), \
+      (ref and chain G and resi 2-120 and name CA)
+
+############################################################
+# Create selections after alignment
+############################################################
+
+create ha_mol_3GBM, (3GBM_no_alternative_aa and chain A+B+C+D)
+create heavy_3GBM3, (3GBM_no_alternative_aa and chain G and resi 0-120)
+color magenta, heavy_3GBM3
+
+############################################################
+# Show 3GBM HA surface and CR6261 binding loops
+############################################################
+
+hide everything
+color white, ha_mol_3GBM
+show surface, ha_mol_3GBM
+
+show cartoon, (heavy_3GBM3 and \
+    (resi 28-32 or resi 52-59 or resi 73-79 or resi 100-105))
+show sticks, (heavy_3GBM3 and \
+    (resi 28-32 or resi 52-59 or resi 73-79 or resi 100-105))
+
+############################################################
+# Color mutation-site categories
+############################################################
+
+# CR9114-only sites
+color 0x00AEEF, heavy_3GBM3 and resi 29+31+52+57
+
+# CR6261-only sites
+color orange, heavy_3GBM3 and resi 28+79
+
+# Parallel sites
+color yellow, heavy_3GBM3 and resi 30+59+74+77
+color green,  heavy_3GBM3 and resi 58+75
+
+# HCDR3
+color red, heavy_3GBM3 and resi 100-105
+
+############################################################
+# Mutation labels
+############################################################
+
+label (heavy_3GBM3 and resi 29 and name CA), "F30"
+label (heavy_3GBM3 and resi 31 and name CA), "S36"
+label (heavy_3GBM3 and resi 52 and name CA), "I57"
+label (heavy_3GBM3 and resi 57 and name CA), "T64"
+
+label (heavy_3GBM3 and resi 28 and name CA), "P29"
+label (heavy_3GBM3 and resi 79 and name CA), "V87"
+
+label (heavy_3GBM3 and resi 30 and name CA), "R35"
+label (heavy_3GBM3 and resi 58 and name CA), "T65"
+label (heavy_3GBM3 and resi 59 and name CA), "K66"
+label (heavy_3GBM3 and resi 74 and name CA), "D82"
+label (heavy_3GBM3 and resi 75 and name CA), "F83"
+label (heavy_3GBM3 and resi 77 and name CA), "G85"
+
+label (heavy_3GBM3 and resi 105 and name CA), "HCDR3"
+
+# Match label colors to mutation-site categories
+set label_color, 0x00AEEF, heavy_3GBM3 and resi 29+31+52+57 and name CA
+set label_color, orange,   heavy_3GBM3 and resi 28+79 and name CA
+set label_color, yellow,   heavy_3GBM3 and resi 30+59+74+77 and name CA
+set label_color, green,    heavy_3GBM3 and resi 58+75 and name CA
+set label_color, red,      heavy_3GBM3 and resi 105 and name CA
+
+show labels, (heavy_3GBM3 and \
+    resi 28+29+30+31+52+57+58+59+74+75+77+79+105 and name CA)
+
+############################################################
+# Apply the same label offsets as the CR9114 figure
+############################################################
+alter_state 1, (heavy_3GBM3 and resi 28 and name CA),  s['label_placement_offset'] = (-1.442846656, -3.557762146, -0.043652877)
+alter_state 1, (heavy_3GBM3 and resi 29 and name CA),  s['label_placement_offset'] = (-1.312677383, -2.728004932, -0.326381385)
+alter_state 1, (heavy_3GBM3 and resi 30 and name CA),  s['label_placement_offset'] = (-1.376071215, -3.775737047, -1.713302016)
+alter_state 1, (heavy_3GBM3 and resi 31 and name CA),  s['label_placement_offset'] = (-2.351472854, -4.855851174,  0.344092041)
+alter_state 1, (heavy_3GBM3 and resi 52 and name CA),  s['label_placement_offset'] = (-1.280957699, -2.466599703,  1.338359118)
+alter_state 1, (heavy_3GBM3 and resi 57 and name CA),  s['label_placement_offset'] = ( 0.873521745,  4.290228367,  1.587888718)
+alter_state 1, (heavy_3GBM3 and resi 58 and name CA),  s['label_placement_offset'] = ( 1.068205237,  3.214297295, -2.735898495)
+alter_state 1, (heavy_3GBM3 and resi 59 and name CA),  s['label_placement_offset'] = ( 1.544426322,  2.790799379,  2.609753847)
+alter_state 1, (heavy_3GBM3 and resi 74 and name CA),  s['label_placement_offset'] = ( 2.594444990,  4.965924740,  0.837764144)
+alter_state 1, (heavy_3GBM3 and resi 75 and name CA),  s['label_placement_offset'] = (-0.130268321, -2.929246664, -2.598593474)
+alter_state 1, (heavy_3GBM3 and resi 77 and name CA),  s['label_placement_offset'] = (-1.711127520, -3.103690147, -2.895392418)
+alter_state 1, (heavy_3GBM3 and resi 79 and name CA),  s['label_placement_offset'] = ( 1.252216697,  2.049570560,  3.115475893)
+alter_state 1, (heavy_3GBM3 and resi 105 and name CA), s['label_placement_offset'] = (-2.103038311, -4.893633843, -0.710264326)
+
+############################################################
+# Color HA by closeness to the aligned CR6261 antibody
+############################################################
+
+color_by_closeness ha_mol_3GBM, heavy_3GBM3, 5.0, 2.0
+
+############################################################
+# Figure settings
+############################################################
+
+bg_color white
+set ray_opaque_background, off
+set depth_cue, 0
+set ray_trace_mode, 1
+set spec_direct, 0.25
+set orthoscopic, 1
+
+set cartoon_transparency, 0.2
+set cartoon_loop_radius, 0.3
+set cartoon_rect_length, 0.5
+set stick_radius, 0.25
+
+set label_size, 46
+set label_font_id, 7
+set label_outline_color, black
+set label_position, [0, 0, 4]
+
+set ray_shadows, 1
+set ambient, 0.08
+set direct, 0.45
+
+############################################################
+# Use the same view as the CR9114 figure
+# Do not run orient or zoom afterward; either would change it.
+############################################################
+
+### cut below here and paste into script ###
+set_view (\
+    -0.149358913,    0.011524411,    0.988712728,\
+    -0.987685680,    0.045236632,   -0.149729490,\
+    -0.046452198,   -0.998901248,    0.004623211,\
+     0.001025531,   -0.000619013, -114.149200439,\
+     8.786924362,   88.315383911,  -27.674461365,\
+  -41141.878906250, 41370.437500000,   20.000000000 )
+### cut above here and paste into script ###
+
+############################################################
+# Render and save
+############################################################
+
+# Render and save
+ray 2400, 2400
+png /Users/Alexandra/Desktop/Github/chimeric_bNAbs/analyze_cocrystal_structure/pymol_images/CR6261_colored_by_SNV.png, width=2400, height=2400, dpi=300
+
