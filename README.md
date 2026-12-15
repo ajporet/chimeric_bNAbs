@@ -25,6 +25,8 @@ To investigate whether increased breadth is due to differing HCDR3s, specific so
 - `design_library_oligos/` — Oligonucleotide and library-design files .
 - `TITESeq_sort_gates/` — Tite-Seq sort-gate analysis PDFs and an archive of gate outputs.
 - `plotting_scripts/` — Shared plotting utilities, variables, and style files.
+- `chimeric_bnabs.yml` — Conda environment for all analysis.
+
 
 ## Data and regeneration notes
 
