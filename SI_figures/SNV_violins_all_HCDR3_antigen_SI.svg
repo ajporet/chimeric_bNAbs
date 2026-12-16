@@ -9,6 +9,9 @@
    viewBox="0 0 1069.3333 1398.6667"
    sodipodi:docname="SNV_violins_all_HCDR3_antigen_SI.svg"
    inkscape:version="1.4.4 (dcaf3e7d, 2026-05-05)"
+   inkscape:export-filename="SNV_violins_all_HCDR3_antigen_SI.pdf"
+   inkscape:export-xdpi="96"
+   inkscape:export-ydpi="96"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns="http://www.w3.org/2000/svg"
@@ -60,9 +63,9 @@
      inkscape:pageopacity="0.0"
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
-     inkscape:zoom="0.36110286"
-     inkscape:cx="679.86169"
-     inkscape:cy="585.70569"
+     inkscape:zoom="0.35022374"
+     inkscape:cx="498.25292"
+     inkscape:cy="678.13792"
      inkscape:window-width="1439"
      inkscape:window-height="780"
      inkscape:window-x="0"
@@ -4946,11 +4949,11 @@
          sodipodi:role="line"
          id="tspan655"
          x="225.92699"
-         y="1328.7815">CR9114</tspan><tspan
+         y="1328.7815">CR6261</tspan><tspan
          sodipodi:role="line"
          id="tspan656"
          x="225.92699"
-         y="1348.7798">CR6261</tspan></text>
+         y="1348.7798">CR9114</tspan></text>
     <text
        id="text654-7-7"
        xml:space="preserve"

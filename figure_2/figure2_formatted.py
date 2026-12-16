@@ -131,22 +131,22 @@ df_h9 = merged_data_clean.loc[merged_data_clean.reliable_data_H9 == 1]
 
 PANELS = [
     dict(title="CR9114 HCDR3\nnonchimeras", df=df_cr9114,
-         select=lambda d: d.CDR3_chimera == 0,
+         select=lambda d: d.CR6261_mut_num == 0,
          colors=(BLUE, BLUE), alpha=ALPHA_NONCHIM,
          somatic_face=BLUE, somatic_edge="black",
          germline_face="#000000", germline_edge="white"),
     dict(title="CR6261 HCDR3\nnonchimeras", df=df_cr6261,
-         select=lambda d: d.CDR3_chimera == 0,
+         select=lambda d: d.CR9114_mut_num == 0,
          colors=(ORANGE, ORANGE), alpha=ALPHA_NONCHIM,
          somatic_face=ORANGE, somatic_edge="black",
          germline_face="#000000", germline_edge="black"),
     dict(title="CR9114 HCDR3 +\nCR6261 SNVs", df=df_cr9114,
-         select=lambda d: (d.CDR3_chimera == 1) & (d.mut_chimera == 0),
+         select=lambda d: (d.CR9114_mut_num==0),
          colors=("#000000", "#000000"), alpha=ALPHA_CROSS,
          somatic_face="white", somatic_edge="black",
          germline_face="#000000", germline_edge="white"),
     dict(title="CR6261 HCDR3 +\nCR9114 SNVs", df=df_cr6261,
-         select=lambda d: (d.CDR3_chimera == 1) & (d.mut_chimera == 0),
+         select=lambda d: (d.CR6261_mut_num == 0),
          colors=("#000000", "#000000"), alpha=ALPHA_CROSS,
          somatic_face="white", somatic_edge="black",
          germline_face="#000000", germline_edge="white"),
@@ -219,12 +219,12 @@ def make_joint(fig, spec, df, line_color, title):
     aj = fig.add_subplot(inner[1, 0])
     ax_t = fig.add_subplot(inner[0, 0], sharex=aj)
     ax_r = fig.add_subplot(inner[1, 1], sharey=aj)
+    chim, nonchim = df.loc[df.CDR3_chimera == 1], df.loc[df.CDR3_chimera == 0]
 
-    df_sorted = df.sort_values("CDR3_chimera", ascending=False)
+    df_sorted = chim.sort_values("CDR3_chimera", ascending=False) # not technically needed
     aj.scatter(df_sorted[X], df_sorted[Y], s=S["pt_joint"], color="k",
                alpha=JOINT_ALPHA, linewidth=0, rasterized=True)
     
-    chim, nonchim = df.loc[df.CDR3_chimera == 1], df.loc[df.CDR3_chimera == 0]
     
     print("Chimeras")
     print(f"H9: {1-chim.low_Kd_H9.mean()}")
@@ -453,4 +453,4 @@ axes_d[1].set_ylabel("")
 # panel_letter(fig, 0.73, 0.69, "C")
 # panel_letter(fig, 0.005, 0.30, "D")
 
-save(fig, "figure_combined.pdf")
+save(fig, "figure_combined.pdf", bbox_inches="tight", dpi=600, format="pdf")
